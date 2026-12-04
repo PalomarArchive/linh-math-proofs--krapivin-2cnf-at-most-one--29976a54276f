@@ -1,0 +1,96 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\amo}{\mathsf{AtMostOne}}
+\newcommand{\ol}[1]{\overline{#1}}
+
+\title[2-CNF Lower Bound for AtMostOne]{Every 2-CNF Encoding of $\amo$ Has at Least $2n + 4\sqrt{n} - o(\sqrt{n})$ Clauses}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+\date{December 2026}
+\subjclass[2020]{68Q17, 03B05, 68R05}
+
+\begin{document}
+
+\begin{abstract}
+In SAT 2026 (\texttt{arXiv:2603.28954}), Krapivin, Przybocki, and Subercaseaux conjectured that every 2-CNF encoding of the $\amo(x_1,\dots,x_n)$ constraint uses at least $2n + 4\sqrt{n} - o(\sqrt{n})$ clauses, matching Chen's product encoding and settling the separation question raised by Ku\v{c}era, Savick\'y, and Vorel (2019). We prove this conjecture in full: for every $\varepsilon > 0$ there is $C_\varepsilon$ such that every 2-CNF encoding of $\amo$ on $n$ inputs has at least $2n + (4-\varepsilon)\sqrt{n} - C_\varepsilon$ clauses (and in fact at least $2n + 4\sqrt{n} - \ln n - O(1)$).
+\end{abstract}
+
+\maketitle
+
+A \emph{2-CNF encoding} of $\amo(x_1,\dots,x_n)$ is a propositional formula $\varphi(\vec{x},\vec{y})$ whose clauses each have at most two literals, over input variables $\vec{x}=(x_1,\dots,x_n)$ and any finite set of auxiliary variables $\vec{y}$, such that an input assignment $\tau : \{x_1,\dots,x_n\} \to \{0,1\}$ extends to a satisfying assignment of $\varphi$ if and only if at most one $x_i$ is true. Let $c(n)$ denote the minimum number of clauses of a 2-CNF encoding of $\amo$ on $n$ inputs. For an auxiliary literal $a \in \mathrm{lit}(\vec{y})$, let $I(a) := \{i \in [n] : \varphi \land x_i \models a\}$ be the set of inputs that \emph{force} $a$. For $i \in [n]$, let $Q_{\varphi,i}$ be the clauses containing $\ol{x_i}$, and put $\psi := \varphi \setminus \bigcup_{i=1}^n Q_{\varphi,i}$. In a minimum-size encoding, input variables occur only negatively~\cite{KSV19} (direct by majority closure below); we say $\varphi$ is in \emph{regular form} if every $Q_{\varphi,i}$ consists of exactly two clauses $\{\ol{x_i} \lor \ell_{i,1},\, \ol{x_i} \lor \ell_{i,2}\}$ with auxiliary literals $\ell_{i,1}, \ell_{i,2}$ (writing $L_{\varphi,i} := \{\ell_{i,1}, \ell_{i,2}\}$).
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon > 0$ there exists $C_\varepsilon > 0$ such that every 2-CNF encoding of $\amo$ on $n$ inputs has at least $2n + (4-\varepsilon)\sqrt{n} - C_\varepsilon$ clauses. In particular, $c(n) \ge 2n + 4\sqrt{n} - o(\sqrt{n})$.
+\end{theorem}
+
+\begin{proof}
+The single structural tool is that the satisfying assignments of any 2-CNF formula are closed under coordinatewise majority (by pigeonhole on clauses of width $\le 2$). The key counting step in regular form is illustrated below:
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  col/.style={draw=black!55,rounded corners=5pt,fill=black!5},
+  dot/.style={circle,fill=black!45,inner sep=1.3pt},
+  top/.style={circle,fill=black,inner sep=1.6pt}]
+  \foreach \j in {1,2,3,4} {
+    \draw[col] (1.3*\j-0.36,-0.22) rectangle (1.3*\j+0.36,1.95);
+    \foreach \y in {0.1,0.6,1.1} { \node[dot] at (1.3*\j,\y) {}; }
+    \node[top] at (1.3*\j,1.62) {};
+  }
+  \draw[thick,rounded corners=6pt] (0.72,1.36) rectangle (5.78,1.88);
+  \node[anchor=east,font=\small] at (0.55,1.62) {$I(a)$: the $w$ inputs forcing $a$};
+  \node[anchor=west,font=\small,align=left] at (6.0,0.86)
+    {columns $I(\ell_{j,2})$, $j \in I(a)$:\\ pairwise disjoint, $\ge w$ inputs each\\[3pt] $\Longrightarrow\; w^2 \le n$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+\item \textbf{Deleting what forces $a$ gains two clauses.} Let $\varphi$ be a minimum-size encoding in regular form, and let $a \in \mathrm{lit}(\vec{y})$ satisfy \mbox{$\emptyset \ne I(a) \ne [n]$}. Delete every clause containing $\ol{a}$ or some $\ol{x_i}$ with $i \in I(a)$, and erase the literal $a$ from all remaining clauses. The resulting 2-CNF encodes $\amo$ on $[n] \setminus I(a)$: every remaining $x_j$ has a satisfying assignment of $\varphi \land x_j$ with $a$ false, and any satisfying assignment of the reduced formula extends to one of $\varphi$ by setting $a$ and all $x_i$ ($i \in I(a)$) to false. Besides $\bigcup_{i \in I(a)} Q_{\varphi,i}$ (which has $2|I(a)|$ clauses), at least two further clauses contain $\ol{a}$ (otherwise $a$ can be eliminated by deletion or substitution to yield a smaller encoding):
+\[
+c(n) \ge c\bigl(n - |I(a)|\bigr) + 2\,|I(a)| + 2.
+\]
+
+\item \textbf{The least-forced literal has $w := |I(a)| \le \sqrt{n}$.} Pick $a \in \mathrm{lit}(\vec{y})$ minimizing $w := |I(a)| \ge 1$. For each $j \in I(a)$, at least one literal in $L_{\varphi,j}$, say $\ell_{j,1}$, satisfies $\psi \land \ell_{j,1} \models a$: otherwise, taking the coordinatewise majority of satisfying assignments of $\psi \land \ell_{j,1} \land \ol{a}$, of $\psi \land \ell_{j,2} \land \ol{a}$, and of $\psi \land \ell_{j,1} \land \ell_{j,2}$ produces a model of $\psi \land \ell_{j,1} \land \ell_{j,2} \land \ol{a}$, contradicting $\varphi \land x_j \models a$. Hence $\emptyset \ne I(\ell_{j,1}) \subseteq I(a)$, so $I(\ell_{j,1}) = I(a)$ by minimality of $w$. Next, for any distinct $j, k \in I(a)$, the formula $\psi \land \ell_{j,2} \land \ell_{k,2}$ is unsatisfiable: the majority of a model of it together with models of $\varphi \land x_j$ and $\varphi \land x_k$ (both of which satisfy $\ell_{j,1}$ and $\ell_{k,1}$) satisfies $\psi$, $L_{\varphi,j}$, and $L_{\varphi,k}$, allowing $x_j = x_k = 1$ in $\varphi$. Consequently the sets $I(\ell_{j,2})$ for $j \in I(a)$ are pairwise disjoint, and each has size at least $w$ by minimality, yielding \mbox{$w^2 \le n$}.
+
+\item \textbf{Induction.} If $n \ge 4$ and a minimum encoding $\varphi$ is not in regular form, then $c(n) \ge c(n-1) + 3$ or $c(n) \ge c(n-2) + 5$ by routine reductions (setting an input appearing in $\ge 3$ clauses to false, or applying step~1 to an auxiliary literal with $|I(a)| \le 2$; cf.~\cite{KSV19}). Otherwise step~1 and step~2 give $c(n) \ge c(n-w) + 2w + 2$ with $1 \le w \le \sqrt{n}$. Writing $g(n) := c(n) - 2n$, since $(4-\varepsilon)(\sqrt{n} - \sqrt{n-w}) \le 2$ for all $1 \le w \le \sqrt{n}$ once $n \ge \max(18, \lceil 4/\varepsilon^2 \rceil)$, induction gives $c(n) \ge 2n + (4-\varepsilon)\sqrt{n} - C_\varepsilon$.\qedhere
+\end{enumerate}
+\end{proof}
+
+Chen's product encoding is the tight case: $a = r_i$, $I(a)$ is row $i$, and the sets $I(\ell_{j,2})$ are the columns. Using the potential $4\sqrt{n} - \ln n$ in step~3 gives the sharper bound $c(n) \ge 2n + 4\sqrt{n} - \ln n - O(1)$. Combined with Theorem~1 of~\cite{KPS26}, optimal propagation-complete encodings of $\amo$ are strictly smaller than any 2-CNF encoding for large $n$.
+
+\nocite{LeanRepo}
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+
+\begin{thebibliography}{9}
+
+\bibitem{KPS26}
+A.~Krapivin, B.~Przybocki, and B.~Subercaseaux,
+\emph{Near-Optimal Encodings of Cardinality Constraints},
+in Proc.\ 29th International Conference on Theory and Applications of Satisfiability Testing (SAT 2026), LIPIcs, vol.~377, paper~23, 2026 (\texttt{doi:10.4230/LIPIcs.SAT.2026.23}; \texttt{arXiv:2603.28954}).
+
+\bibitem{KSV19}
+P.~Ku\v{c}era, P.~Savick\'y, and V.~Vorel,
+\emph{A lower bound on CNF encodings of the at-most-one constraint},
+Theoretical Computer Science 762 (2019), 51--73 (\texttt{doi:10.1016/j.tcs.2018.09.003}).
+
+\bibitem{LeanRepo}
+Companion Lean 4 formalization,
+\url{https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one}.
+
+\end{thebibliography}
+
+\end{document}

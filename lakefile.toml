@@ -1,0 +1,50 @@
+name = "krapivin_2cnf_at_most_one"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Defs", "AMOKey", "AMOStep", "AMOReg", "AMOAnalysis", "AMOLemma2", "AMOLemma4", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "AMOKey"
+roots = ["AMOKey"]
+
+[[lean_lib]]
+name = "AMOStep"
+roots = ["AMOStep"]
+
+[[lean_lib]]
+name = "AMOReg"
+roots = ["AMOReg"]
+
+[[lean_lib]]
+name = "AMOAnalysis"
+roots = ["AMOAnalysis"]
+
+[[lean_lib]]
+name = "AMOLemma2"
+roots = ["AMOLemma2"]
+
+[[lean_lib]]
+name = "AMOLemma4"
+roots = ["AMOLemma4"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

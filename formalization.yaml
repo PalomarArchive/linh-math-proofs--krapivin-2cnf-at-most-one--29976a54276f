@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses (Krapivin-Przybocki-Subercaseaux 2026)"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization proving the Section 6 conjecture of Krapivin,
+    Przybocki, and Subercaseaux ("Near-Optimal Encodings of Cardinality Constraints", SAT 2026,
+    arXiv:2603.28954), settling the 2-CNF vs. CNF separation question of Kucera, Savicky, and Vorel (2019):
+    every 2-CNF encoding of AtMostOne on n inputs requires at least 2n + 4*sqrt(n) - o(sqrt(n)) clauses.
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.LO", "math.CO"]
+  msc2020: ["68Q17", "03B05"]
+
+sources:
+  - title: "Every 2-CNF Encoding of AtMostOne Has at Least 2n + 4 sqrt(n) - o(sqrt(n)) Clauses"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/krapivin-2cnf-at-most-one/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying 2-page mathematical note NOTE.pdf at the repository root."
+    license: "Apache-2.0"
+  - title: "Near-Optimal Encodings of Cardinality Constraints"
+    authors:
+      - "Andrew Krapivin"
+      - "Benjamin Przybocki"
+      - "Bernardo Subercaseaux"
+    id: "arxiv:2603.28954"
+    type: "paper"
+    location: "https://arxiv.org/abs/2603.28954"
+    relationship: "background"
+    note: "Poses the Section 6 conjecture that every 2-CNF encoding of AtMostOne uses at least 2n + 4*sqrt(n) - o(sqrt(n)) clauses."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound)
+    settling KPS2603.main_target with KPS2603.answer = true.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4.35.0 formalization verified with Comparator and NanoDa."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build, leanchecker, and Comparator + NanoDa."
+
+fidelity:
+  divergences: "None; formalizes 2-CNF encodings of AtMostOne directly following Definition 1 and Section 6 of arXiv:2603.28954v2."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited line-by-line against arXiv:2603.28954v2 Definition 1 and Section 6."
+
+alignment:
+  namespace: "KPS2603"
+  statements:
+    - source: "Section 6 conjecture: every 2-CNF encoding of AtMostOne has at least 2n + 4*sqrt(n) - o(sqrt(n)) clauses"
+      lean: "KPS2603.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved positively (KPS2603.answer = true) in Solution.lean via AMOKey, AMOStep, AMOReg, AMOAnalysis, AMOLemma2, AMOLemma4."
+
+acknowledgements: >-
+  Conjecture posed by Andrew Krapivin, Benjamin Przybocki, and Bernardo Subercaseaux (SAT 2026),
+  building on Kucera, Savicky, and Vorel (TCS 2019). Built on Lean 4 and Mathlib.
